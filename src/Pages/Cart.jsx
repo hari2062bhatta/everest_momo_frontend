@@ -48,124 +48,130 @@ const[transcation_id,setTranscation_id]=useState()
 
   };
   
-  return (
-    <div className="bg-gray-100 min-h-screen p-5">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-2xl font-bold mb-5">Shopping Cart</h1>
+ return (
+  <div className="min-h-screen bg-gray-50 p-4">
+    <div className="mx-auto max-w-5xl">
+      <h1 className="mb-4 text-xl font-bold">Shopping Cart</h1>
 
-        {cart?.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {/* Cart Products */}
-            <div className="md:col-span-2 space-y-3">
-              <div className="bg-white p-4 rounded">
-                <h2 className="font-semibold">Products</h2>
-              </div>
+      {cart?.length > 0 ? (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
 
-              {cart.map((item) => {
-                return (
-                  <div
-                    key={item._id}
-                    className="bg-white p-4 rounded flex gap-5 items-center"
-                  >
-                    <img
-                      className="w-28 h-28 object-cover rounded"
-                      src={`http://localhost:5000/uploads/${item.product.p_img}`}
-                      alt={item.product.p_name}
-                    />
+          {/* Cart Products */}
+          <div className="space-y-2 md:col-span-2">
+            <div className="rounded-lg bg-white px-4 py-3 shadow-sm">
+              <h2 className="font-semibold">Products</h2>
+            </div>
 
-                    <div className="flex-1">
-                      <h2 className="font-semibold text-lg">
-                        {item.product.p_name}
-                      </h2>
+            {cart.map((item) => {
+              return (
+                <div
+                  key={item._id}
+                  className="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm"
+                >
+                  {/* Small Product Image */}
+                  <img
+                    className="h-16 w-16 shrink-0 rounded-md object-cover"
+                    src={`http://localhost:5000/uploads/${item.product.p_img}`}
+                    alt={item.product.p_name}
+                  />
 
-                      <p className="text-gray-500 text-sm mt-1">
-                        {item.product.p_category}
-                      </p>
+                  {/* Product Details */}
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-sm font-semibold">
+                      {item.product.p_name}
+                    </h2>
 
-                      <p className="text-orange-600 font-semibold text-lg mt-2">
-                        Rs. {item.product.p_price}
-                      </p>
+                    <p className="text-xs text-gray-500">
+                      {item.product.p_category}
+                    </p>
 
-                      <div className="flex items-center gap-2 mt-3">
-                        <button
-                          onClick={() => decrementCart(item._id)}
-                          className="border px-3 py-1 rounded"
-                        >
-                          -
-                        </button>
-
-                        <span className="border px-4 py-1 rounded">
-                          {item.qty}
-                        </span>
-
-                        <button
-                          onClick={() => incrementCart(item._id)}
-                          className="border px-3 py-1 rounded"
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="text-right">
-                      <p className="font-semibold">
-                        Rs. {item.product.p_price * item.qty}
-                      </p>
-
-                      <button
-                        onClick={() => removeCart(item._id)}
-                        className="text-red-500 text-sm mt-4"
-                      >
-                        Remove
-                      </button>
-                    </div>
+                    <p className="mt-1 text-sm font-semibold text-orange-600">
+                      Rs. {item.product.p_price}
+                    </p>
                   </div>
-                );
-              })}
+
+                  {/* Quantity Controls */}
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      onClick={() => decrementCart(item._id)}
+                      className="flex h-7 w-7 items-center justify-center rounded border text-sm hover:bg-gray-100"
+                    >
+                      -
+                    </button>
+
+                    <span className="min-w-6 text-center text-sm">
+                      {item.qty}
+                    </span>
+
+                    <button
+                      onClick={() => incrementCart(item._id)}
+                      className="flex h-7 w-7 items-center justify-center rounded border text-sm hover:bg-gray-100"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  {/* Price and Remove */}
+                  <div className="flex shrink-0 flex-col items-end gap-1">
+                    {/* <p className="text-sm font-semibold">
+                      Rs. {item.product.p_price * item.qty}
+                    </p> */}
+
+                    <button
+                      onClick={() => removeCart(item._id)}
+                      className="text-xs text-red-500 hover:text-red-700"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Small Order Summary */}
+          <div className="h-fit rounded-lg bg-white p-4 shadow-sm md:sticky md:top-5">
+            <h2 className="border-b pb-3 text-base font-semibold">
+              Order Summary
+            </h2>
+
+            <div className="mt-3 flex justify-between text-sm">
+              <span className="text-gray-600">Subtotal</span>
+              <span>Rs. {totalAmount}</span>
             </div>
 
-            {/* Order Summary */}
-            <div className="bg-white rounded p-5 h-fit sticky top-5">
-              <h2 className="text-lg font-semibold border-b pb-4">
-                Order Summary
-              </h2>
-
-              <div className="flex justify-between mt-5">
-                <span>Subtotal</span>
-                <span>Rs. {totalAmount}</span>
-              </div>
-
-              <div className="flex justify-between mt-3">
-                <span>Delivery Fee</span>
-                <span>{deliveryFee === 0 ? "Free" : `Rs. ${deliveryFee}`}</span>
-              </div>
-
-              <div className="border-t mt-5 pt-5 flex justify-between">
-                <span className="font-semibold">Total</span>
-                <span className="text-xl font-bold text-orange-600">
-                  Rs. {grandTotal}
-                </span>
-              </div>
-
-              <button
-                onClick={() => {
-                  createOrder()
-                 
-                }}
-                className="w-full bg-orange-500 text-white py-3 rounded mt-5 font-semibold hover:bg-orange-600"
-              >
-                Proceed to Payment
-              </button>
+            <div className="mt-2 flex justify-between text-sm">
+              <span className="text-gray-600">Delivery Fee</span>
+              <span>
+                {deliveryFee === 0 ? "Free" : `Rs. ${deliveryFee}`}
+              </span>
             </div>
+
+            <div className="mt-4 flex justify-between border-t pt-3">
+              <span className="font-semibold">Total</span>
+              <span className="font-bold text-orange-600">
+                Rs. {grandTotal}
+              </span>
+            </div>
+
+            <button
+              onClick={() => {
+                createOrder();
+              }}
+              className="mt-4 w-full rounded-md bg-orange-500 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600"
+            >
+              Proceed to Payment
+            </button>
           </div>
-        ) : (
-          <div className="bg-white text-center py-16 rounded">
-            <p className="text-gray-500">No Product available</p>
-          </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="rounded-lg bg-white py-12 text-center shadow-sm">
+          <p className="text-sm text-gray-500">No Product available</p>
+        </div>
+      )}
     </div>
-  );
+  </div>
+);
 };
 
 export default Cart;
