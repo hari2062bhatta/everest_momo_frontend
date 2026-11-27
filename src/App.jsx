@@ -24,6 +24,7 @@ import Dashboard from "../src/Pages/Dashboard"
 import AdminProtectedRoutes from "./components/AdminProtectedRoutes";
 import ManageUsers from "./Pages/ManageUsers";
 import ForgotPassword from "./Pages/ForgotPassword";
+import NewPassword from "./Pages/NewPassword";
 const App = () => {
   return (
     <div>
@@ -34,6 +35,7 @@ const App = () => {
         <Route path="/about" element={<About />}></Route>
         <Route path="/menu" element={<Menu />}></Route>
         <Route path="/forgotpassword" element={<ForgotPassword/>}></Route>
+        <Route path="/resetpassword/:reset_token" element={<NewPassword/>}/>
         {/* <Route path="/productdetails/:id" element={<ProductDetails/>}></Route> */}
         <Route
           path="/productDetails/:id"
