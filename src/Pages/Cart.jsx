@@ -70,6 +70,7 @@ const[transcation_id,setTranscation_id]=useState()
                 >
                   {/* Small Product Image */}
                   <img
+                  onClick={()=>navigate(`/productdetails/${item.product._id}`)}
                     className="h-16 w-16 shrink-0 rounded-md object-cover"
                     src={`http://localhost:5000/uploads/${item.product.p_img}`}
                     alt={item.product.p_name}

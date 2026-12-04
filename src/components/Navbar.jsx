@@ -9,8 +9,9 @@ import { cartContext } from "../context/CartProvider";
 import toast from "react-hot-toast";
 
 const Navbar = () => {
-  useEffect(()=>{
-          getCart()
+  useEffect(async()=>{
+          await getCart()
+          
           },[])
   const navigate = useNavigate();
   const { user, logout } = useContext(authContext);
