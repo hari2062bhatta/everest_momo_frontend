@@ -7,7 +7,7 @@ const Success = () => {
   const { getCart } = useContext(cartContext);
   const [search] = useSearchParams();
   const navigate = useNavigate();
-  
+
   const [response, setResponse] = useState(null);
   const [errorStatus, setErrorStatus] = useState(null);
 
@@ -24,12 +24,14 @@ const Success = () => {
       const decodedData = JSON.parse(atob(dataParam));
       setResponse(decodedData);
 
-      // 2. Perform async actions using the raw decoded data directly 
+      // 2. Perform async actions using the raw decoded data directly
       // (This avoids waiting for the asynchronous setResponse state update)
       const handleBackendUpdate = async () => {
         try {
-          const result = await Api.put(`/api/order/updatestatus/${decodedData.transaction_uuid}`);
-          
+          const result = await Api.put(
+            `/api/order/updatestatus/${decodedData.transaction_uuid}`,
+          );
+
           // Assuming your API returns standard success tracking
           await Api.delete("/api/cart/removeall");
           getCart();
@@ -39,7 +41,6 @@ const Success = () => {
       };
 
       handleBackendUpdate();
-
     } catch (error) {
       console.error("Parsing error:", error);
       setErrorStatus("invalid_character");
@@ -48,7 +49,11 @@ const Success = () => {
 
   // Render Error UI if applicable
   if (errorStatus === "invalid_character") {
-    return <div className="text-center mt-10 text-red-500"><h1>Invalid Character Error</h1></div>;
+    return (
+      <div className="text-center mt-10 text-red-500">
+        <h1>Invalid Character Error</h1>
+      </div>
+    );
   }
 
   if (errorStatus === "unsuccessful") {
@@ -61,7 +66,9 @@ const Success = () => {
 
   // Prevent accessing properties of null while waiting for data
   if (!response) {
-    return <div className="text-center mt-10">Processing payment details...</div>;
+    return (
+      <div className="text-center mt-10">Processing payment details...</div>
+    );
   }
 
   return (
