@@ -1,4 +1,4 @@
-import {about} from "../../assets/about1.png"
+import about from "../../assets/about1.png"
 const HeroSection = () => {
   return (
     <div className="flex justify-around m-10">
@@ -13,7 +13,7 @@ const HeroSection = () => {
         </p>
       </div>
       <div className="w-96 h-96 mr-20">
-        <img src={about} />
+        <img src={about}  alt="about" />
       </div>
     </div>
   );
