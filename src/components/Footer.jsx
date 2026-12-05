@@ -35,7 +35,7 @@ const Footer = () => {
               About Us
             </NavLink>
 
-            <NavLink to="/services" className="hover:text-orange-400 transition">
+            <NavLink to="/service" className="hover:text-orange-400 transition">
               Our Services
             </NavLink>
 
