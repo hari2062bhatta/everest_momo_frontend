@@ -19,7 +19,7 @@ const Item = ({ error, loading, items }) => {
               <div className="h-48 overflow-hidden rounded-xl">
                 <img
                   className="h-full w-full object-cover"
-                  src={`${BASE_URL}/uploads/${item.p_img}`}
+                  src={item.p_img}
                   alt={item.p_name}
                 />
               </div>

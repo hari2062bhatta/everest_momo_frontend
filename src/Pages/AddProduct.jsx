@@ -2,24 +2,25 @@ import { useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../config/Api";
 
+const initialData = {
+  name: "",
+  price: "",
+  rating: "",
+  category: "",
+  description: "",
+};
+
 const AddProduct = () => {
-  const [data, setData] = useState({
-    name: "",
-    price: "",
-    rating: "",
-    category: "",
-    description: "",
-  });
-
+  const [data, setData] = useState(initialData);
   const [image, setImage] = useState(null);
+  const [fileKey, setFileKey] = useState(0); // used to clear the file input
 
-  const formData = new FormData();
-  formData.append("p_name", data.name);
-  formData.append("p_price", data.price);
-  formData.append("p_description", data.description);
-  formData.append("p_rating", data.rating);
-  formData.append("image", image);
-  formData.append("p_category", data.category);
+  const getData = (e) => {
+    setData({
+      ...data,
+      [e.target.name]: e.target.value,
+    });
+  };
 
   const addProduct = async (e) => {
     e.preventDefault();
@@ -37,9 +38,16 @@ const AddProduct = () => {
         text: "All fields are required",
         icon: "error",
       });
-
       return;
     }
+
+    const formData = new FormData();
+    formData.append("p_name", data.name);
+    formData.append("p_price", data.price);
+    formData.append("p_description", data.description);
+    formData.append("p_rating", data.rating);
+    formData.append("p_category", data.category);
+    formData.append("image", image);
 
     try {
       const response = await Api.post("/api/product/create", formData);
@@ -50,6 +58,9 @@ const AddProduct = () => {
           text: "Product added successfully",
           icon: "success",
         });
+        setData(initialData); // clear text fields
+        setImage(null); // clear selected image
+        setFileKey((k) => k + 1); // clear the file input
       } else {
         Swal.fire({
           title: "Failed",
@@ -58,15 +69,13 @@ const AddProduct = () => {
         });
       }
     } catch (err) {
-      console.log(err);
+      console.log(err.response);
+      Swal.fire({
+        title: "Failed",
+        text: err.response?.data?.message || "Something went wrong",
+        icon: "error",
+      });
     }
-  };
-
-  const getData = (e) => {
-    setData({
-      ...data,
-      [e.target.name]: e.target.value,
-    });
   };
 
   return (
@@ -81,11 +90,9 @@ const AddProduct = () => {
           className="w-full max-w-[420px] border rounded-lg bg-white shadow-md p-4 sm:p-6"
         >
           <div className="flex flex-col gap-2">
-
             <label className="font-medium text-gray-700">
               Product Name <span className="text-red-500">*</span>
             </label>
-
             <input
               name="name"
               value={data.name}
@@ -98,7 +105,6 @@ const AddProduct = () => {
             <label className="font-medium text-gray-700 mt-2">
               Product Price <span className="text-red-500">*</span>
             </label>
-
             <input
               name="price"
               value={data.price}
@@ -111,7 +117,6 @@ const AddProduct = () => {
             <label className="font-medium text-gray-700 mt-2">
               Product Rating <span className="text-red-500">*</span>
             </label>
-
             <input
               name="rating"
               value={data.rating}
@@ -125,7 +130,6 @@ const AddProduct = () => {
             <label className="font-medium text-gray-700 mt-2">
               Product Category <span className="text-red-500">*</span>
             </label>
-
             <input
               name="category"
               value={data.category}
@@ -138,7 +142,6 @@ const AddProduct = () => {
             <label className="font-medium text-gray-700 mt-2">
               Product Description <span className="text-red-500">*</span>
             </label>
-
             <textarea
               name="description"
               value={data.description}
@@ -150,12 +153,13 @@ const AddProduct = () => {
             <label className="font-medium text-gray-700 mt-2">
               Product Image <span className="text-red-500">*</span>
             </label>
-
             <input
+              key={fileKey}
               name="image"
               onChange={(e) => setImage(e.target.files[0])}
               className="border rounded-md p-2 text-sm w-full"
               type="file"
+              accept="image/png, image/jpeg, image/webp"
             />
 
             <input
@@ -163,7 +167,6 @@ const AddProduct = () => {
               type="submit"
               value="Add Product"
             />
-
           </div>
         </form>
       </div>

@@ -114,7 +114,7 @@ const ViewProduct = () => {
                         {/* Image */}
                         <td className="px-3 sm:px-5 py-3 sm:py-4">
                           <img
-                            src={`${BASE_URL}/uploads/${item.p_img}`}
+                            src={item.p_img}
                             alt={item.p_name}
                             className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-lg border"
                           />

@@ -8,7 +8,7 @@ const OneProduct = ({ product }) => {
     <div className="w-full max-w-72 sm:w-72 text-center">
       <div className="relative flex justify-center">
         <img
-          src={`${BASE_URL}/uploads/${product.p_img}`}
+          src={product.p_img}
           alt={product.p_name}
           className="w-44 h-40 sm:w-52 sm:h-44 object-contain hover:scale-105 transition-transform duration-300"
         />
