@@ -1,4 +1,4 @@
-import about from "../../assets/about1.png"
+import about from "../../assets/About1.png"
 const HeroSection = () => {
   return (
     <div className="flex flex-col md:flex-row items-center md:justify-around gap-6 md:gap-0 m-4 sm:m-10">
