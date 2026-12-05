@@ -1,6 +1,6 @@
 import Button from "../Button";
 import quality from "../../assets/Quality.png";
-import party from "../../assets/Party.png";
+import party from "../../assets/party.png";
 import chef from "../../assets/Chef.png";
 
 const OurService = () => {
