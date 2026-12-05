@@ -61,12 +61,13 @@ const Payment = () => {
           <input
             type="hidden"
             name="success_url"
-            value="http://localhost:5173/success"
+            value={`https://everest-momo-frontend-hari.vercel.app/success`}
+            
           />
           <input
             type="hidden"
             name="failure_url"
-            value="http://localhost:5173/faliure"
+            value={`https://everest-momo-frontend-hari.vercel.app/failure`}
           />
           <input
             type="hidden"
