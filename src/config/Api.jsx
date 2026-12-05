@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const Api = axios.create({
-  baseURL: "http://localhost:5000",
+  baseURL: "https://everest-momo-backend.onrender.com",
   withCredentials: true,
 });
 
@@ -20,7 +20,6 @@ Api.interceptors.response.use(
 
       try {
         await Api.post("/api/user/refreshtoken");
-
         return Api(originalRequest);
       } catch (refreshError) {
         return Promise.reject(refreshError);
