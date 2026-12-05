@@ -1,3 +1,5 @@
+import momo1 from "../../assets/momo1.png"
+import hero1 from "../../assets/hero1.png"
 import Button from "../Button.jsx"
 const HeroSection = () => {
   return (
@@ -32,14 +34,14 @@ const HeroSection = () => {
         <div className="w-full h-[510px]">
           <img
             className="w-full h-full object-contain"
-            src="../src/assets/hero1.png"
+            src={hero1}
           />
         </div>
 
         <div className="w-80 h-65 absolute right-30  top-30 rounded-2xl overflow-hidden ">
           <img
             className="w-full h-full object-cover"
-            src="../src/assets/momo1.png"
+            src={momo1}
           />
         </div>
       </div>

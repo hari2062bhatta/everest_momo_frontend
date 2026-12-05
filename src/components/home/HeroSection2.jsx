@@ -1,12 +1,12 @@
 import Button from "../Button";
-
+import img from "../../assets/pngwing1.png"
 const HeroSection2 = () => {
   return (
     <div className="flex items-center justify-between mt-20 gap-10 px-16 mr-30">
       <div className="relative h-[350px] w-[45%] bg-[url('../src/assets/background1.png')] bg-no-repeat bg-bottom bg-contain">
         <img
           className="absolute bottom-0 left-1/2 h-95 w-70 -translate-x-1/2 object-contain"
-          src="../src/assets/pngwing1.png"
+          src={img}
         />
       </div>
 
