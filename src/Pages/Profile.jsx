@@ -1,4 +1,3 @@
-
 import { useContext, useEffect, useState } from "react";
 import { FaUser, FaEnvelope, FaPhone, FaReceipt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
@@ -25,27 +24,27 @@ const Profile = () => {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-gray-500 text-lg">Please login first.</p>
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+        <p className="text-gray-500 text-base sm:text-lg text-center">Please login first.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4">
+    <div className="min-h-screen bg-gray-50 py-6 sm:py-8 px-4">
       <div className="max-w-3xl mx-auto space-y-6">
 
         {/* Profile Card */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
             {/* Avatar */}
-            <div className="w-16 h-16 rounded-full bg-[#0C6967] text-white flex items-center justify-center text-2xl shrink-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#0C6967] text-white flex items-center justify-center text-xl sm:text-2xl shrink-0">
               <FaUser />
             </div>
 
             {/* Info */}
-            <div className="flex-1 text-center sm:text-left">
-              <h1 className="text-xl font-semibold text-gray-900">
+            <div className="flex-1 min-w-0 text-center sm:text-left">
+              <h1 className="text-lg sm:text-xl font-semibold text-gray-900 break-words">
                 {user.fullName}
               </h1>
               <p className="text-sm text-gray-500 capitalize mt-0.5">
@@ -53,7 +52,7 @@ const Profile = () => {
               </p>
 
               <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm text-gray-600">
-                <span className="inline-flex items-center gap-2 justify-center sm:justify-start">
+                <span className="inline-flex items-center gap-2 justify-center sm:justify-start min-w-0 break-all">
                   <FaEnvelope className="text-[#0C6967] shrink-0" />
                   {user.email}
                 </span>
@@ -79,7 +78,7 @@ const Profile = () => {
           </div>
 
           {order.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm py-14 text-center">
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm py-10 sm:py-14 text-center">
               <p className="text-gray-400">No orders found.</p>
             </div>
           ) : (
@@ -87,7 +86,7 @@ const Profile = () => {
               {order.map((item) => (
                 <div
                   key={item._id}
-                  className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"
+                  className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5"
                 >
                   {/* Header */}
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
@@ -122,10 +121,10 @@ const Profile = () => {
                     {item.orderItem?.map((product, index) => (
                       <div
                         key={index}
-                        className="flex justify-between items-start gap-4"
+                        className="flex justify-between items-start gap-3 sm:gap-4"
                       >
-                        <div>
-                          <p className="text-sm font-medium text-gray-800">
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-gray-800 break-words">
                             {product.p_name}
                           </p>
                           <p className="text-xs text-gray-400">

@@ -1,17 +1,23 @@
 import Button from "../Button";
-import img from "../../assets/pngwing1.png"
+import img from "../../assets/pngwing1.png";
+import bgImg from "../../assets/background1.png";
+
 const HeroSection2 = () => {
   return (
-    <div className="flex items-center justify-between mt-20 gap-10 px-16 mr-30">
-      <div className="relative h-[350px] w-[45%] bg-[url('../src/assets/background1.png')] bg-no-repeat bg-bottom bg-contain">
+    <div className="flex flex-col md:flex-row items-center justify-between mt-20 gap-10 px-4 sm:px-8 lg:px-16 lg:mr-30">
+      <div
+        className="relative h-[280px] sm:h-[350px] w-full md:w-[45%] bg-no-repeat bg-bottom bg-contain"
+        style={{ backgroundImage: `url(${bgImg})` }}
+      >
         <img
-          className="absolute bottom-0 left-1/2 h-95 w-70 -translate-x-1/2 object-contain"
+          className="absolute bottom-0 left-1/2 h-64 w-48 sm:h-95 sm:w-70 -translate-x-1/2 object-contain"
           src={img}
+          alt="Happy customer"
         />
       </div>
 
-      <div className="w-[50%]">
-        <h1 className="text-4xl font-bold text-black  ">
+      <div className="w-full md:w-[50%] text-center md:text-left">
+        <h1 className="text-3xl sm:text-4xl font-bold text-black">
           Why Customers <span className="text-[#D95103]">Love Us</span>
         </h1>
 
@@ -22,7 +28,7 @@ const HeroSection2 = () => {
           cursus turpis.
         </p>
 
-        <Button  buttonName="Explore Our Story" />
+        <Button buttonName="Explore Our Story" />
       </div>
     </div>
   );

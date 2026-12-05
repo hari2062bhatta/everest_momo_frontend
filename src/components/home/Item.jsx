@@ -1,9 +1,8 @@
-
-
+const BASE_URL = "http://localhost:5000";
 
 const Item = ({ error, loading, items }) => {
   return (
-    <div>
+    <div className="px-4">
       {loading ? (
         <div className="py-10 text-center text-[#6B788E]">Loading.......</div>
       ) : error ? (
@@ -11,16 +10,16 @@ const Item = ({ error, loading, items }) => {
           Something went wrong
         </div>
       ) : items.length > 0 ? (
-        <div className="flex flex-wrap justify-center gap-6">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-6">
           {items.map((item) => (
             <div
               key={item._id}
-              className="w-64 overflow-hidden rounded-2xl bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              className="w-full max-w-xs sm:w-64 overflow-hidden rounded-2xl bg-white p-3 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="h-48 overflow-hidden rounded-xl">
                 <img
                   className="h-full w-full object-cover"
-                  src={`http://localhost:5000/uploads/${item.p_img}`}
+                  src={`${BASE_URL}/uploads/${item.p_img}`}
                   alt={item.p_name}
                 />
               </div>
@@ -53,4 +52,3 @@ const Item = ({ error, loading, items }) => {
 };
 
 export default Item;
-

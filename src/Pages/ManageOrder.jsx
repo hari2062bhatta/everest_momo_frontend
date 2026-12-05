@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import Api from "../config/Api";
 
@@ -31,9 +30,9 @@ const ManageOrder = () => {
   };
 
   return (
-    <div className="p-5 bg-gray-50 min-h-screen w-full">
-      <div className="mb-5">
-        <h1 className="text-2xl font-bold text-gray-800">
+    <div className="p-3 sm:p-5 bg-gray-50 min-h-screen w-full">
+      <div className="mb-4 sm:mb-5">
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-800">
           Manage Orders
         </h1>
 
@@ -45,22 +44,22 @@ const ManageOrder = () => {
       {console.log(order)}
 
       {order?.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
           {order.map((item) => (
             <div
               key={item._id}
-              className="bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition"
+              className="bg-white border border-gray-200 rounded-xl p-3 sm:p-4 shadow-sm hover:shadow-md transition min-w-0"
             >
               {/* Order Header */}
               <div className="mb-4">
                 <div className="flex justify-between items-start">
                   
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs text-gray-400">
                       Customer Name
                     </p>
 
-                    <p className="text-sm font-semibold text-gray-700">
+                    <p className="text-sm font-semibold text-gray-700 break-words">
                       {item.user.fullName}
                     </p>
                   </div>
@@ -95,7 +94,7 @@ const ManageOrder = () => {
               </div>
 
               {/* Amount + Quantity */}
-              <div className="flex justify-between bg-gray-50 rounded-lg p-2.5 mb-3">
+              <div className="flex justify-between gap-3 bg-gray-50 rounded-lg p-2.5 mb-3">
                 <div>
                   <p className="text-[11px] text-gray-400">
                     Amount
@@ -127,13 +126,13 @@ const ManageOrder = () => {
                   {item?.orderItem?.map((product) => (
                     <div
                       key={product._id}
-                      className="flex justify-between items-center text-xs border-b pb-1"
+                      className="flex justify-between items-center gap-2 text-xs border-b pb-1"
                     >
-                      <p className="text-gray-600 truncate pr-2">
+                      <p className="text-gray-600 truncate pr-2 min-w-0 flex-1">
                         {product.p_name}
                       </p>
 
-                      <p className="text-gray-600 truncate pr-2">
+                      <p className="text-gray-600 whitespace-nowrap">
                         qty: {product.qty}
                       </p>
 
@@ -177,7 +176,7 @@ const ManageOrder = () => {
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-xl border p-10 text-center">
+        <div className="bg-white rounded-xl border p-6 sm:p-10 text-center">
           <p className="text-gray-500">
             No orders yet.
           </p>
@@ -188,4 +187,3 @@ const ManageOrder = () => {
 };
 
 export default ManageOrder;
-

@@ -37,9 +37,9 @@ const Login = () => {
   };
 
   return (
-    <div className="flex justify-center mt-10">
-      <form onSubmit={loginUser} className="w-80 p-5 shadow rounded-lg">
-        <h2 className="text-2xl font-bold text-center mb-5">Login</h2>
+    <div className="flex justify-center mt-6 sm:mt-10 px-4">
+      <form onSubmit={loginUser} className="w-full max-w-sm sm:w-80 p-4 sm:p-5 shadow rounded-lg">
+        <h2 className="text-xl sm:text-2xl font-bold text-center mb-5">Login</h2>
 
         <label>Email</label>
         <input
@@ -62,7 +62,7 @@ const Login = () => {
         <button className="w-full bg-orange-600 text-white p-2 rounded">
           Login
         </button>
-        <div className="flex justify-between items-center">
+        <div className="flex flex-wrap justify-between items-center gap-x-3 gap-y-1">
           <p className="text-red-400  cursor-pointer text-sm">
             Not Register ?<a href="/register">Register</a>
           </p>

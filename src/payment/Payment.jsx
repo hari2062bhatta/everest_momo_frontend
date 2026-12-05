@@ -21,13 +21,13 @@ const Payment = () => {
   const signature = CryptoJS.enc.Base64.stringify(hash);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-md">
-        <h2 className="mb-4 text-center text-2xl font-bold">
+    <div className="flex min-h-screen items-center justify-center bg-gray-100 p-4 sm:p-5">
+      <div className="w-full max-w-md rounded-xl bg-white p-4 shadow-md sm:p-6">
+        <h2 className="mb-4 text-center text-xl font-bold sm:text-2xl">
           eSewa Payment
         </h2>
 
-        <p className="mb-6 text-center text-gray-600">
+        <p className="mb-6 text-center text-sm text-gray-600 sm:text-base break-words">
           Grand Total: Rs. {total_amount}
         </p>
 
@@ -77,7 +77,7 @@ const Payment = () => {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-green-600 py-3 font-semibold text-white hover:bg-green-700"
+            className="w-full rounded-lg bg-green-600 py-2.5 text-sm font-semibold text-white hover:bg-green-700 sm:py-3 sm:text-base"
           >
             Pay with eSewa
           </button>

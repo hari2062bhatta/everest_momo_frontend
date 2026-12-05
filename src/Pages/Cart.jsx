@@ -3,6 +3,9 @@ import { cartContext } from "../context/CartProvider";
 import { useNavigate } from "react-router-dom";
 
 import Api from "../config/Api";
+
+const BASE_URL = "http://localhost:5000";
+
 const Cart = () => {
 const[transcation_id,setTranscation_id]=useState()
 
@@ -49,7 +52,7 @@ const[transcation_id,setTranscation_id]=useState()
   };
   
  return (
-  <div className="min-h-screen bg-gray-50 p-4">
+  <div className="min-h-screen bg-gray-50 p-3 sm:p-4">
     <div className="mx-auto max-w-5xl">
       <h1 className="mb-4 text-xl font-bold">Shopping Cart</h1>
 
@@ -66,64 +69,66 @@ const[transcation_id,setTranscation_id]=useState()
               return (
                 <div
                   key={item._id}
-                  className="flex items-center gap-3 rounded-lg bg-white p-3 shadow-sm"
+                  className="flex flex-col gap-3 rounded-lg bg-white p-3 shadow-sm sm:flex-row sm:items-center"
                 >
-                  {/* Small Product Image */}
-                  <img
-                  onClick={()=>navigate(`/productdetails/${item.product._id}`)}
-                    className="h-16 w-16 shrink-0 rounded-md object-cover"
-                    src={`http://localhost:5000/uploads/${item.product.p_img}`}
-                    alt={item.product.p_name}
-                  />
+                  {/* Image + Product Details */}
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <img
+                      onClick={()=>navigate(`/productdetails/${item.product._id}`)}
+                      className="h-16 w-16 shrink-0 cursor-pointer rounded-md object-cover"
+                      src={`${BASE_URL}/uploads/${item.product.p_img}`}
+                      alt={item.product.p_name}
+                    />
 
-                  {/* Product Details */}
-                  <div className="min-w-0 flex-1">
-                    <h2 className="truncate text-sm font-semibold">
-                      {item.product.p_name}
-                    </h2>
+                    <div className="min-w-0 flex-1">
+                      <h2 className="truncate text-sm font-semibold">
+                        {item.product.p_name}
+                      </h2>
 
-                    <p className="text-xs text-gray-500">
-                      {item.product.p_category}
-                    </p>
+                      <p className="text-xs text-gray-500">
+                        {item.product.p_category}
+                      </p>
 
-                    <p className="mt-1 text-sm font-semibold text-orange-600">
-                      Rs. {item.product.p_price}
-                    </p>
+                      <p className="mt-1 text-sm font-semibold text-orange-600">
+                        Rs. {item.product.p_price}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Quantity Controls */}
-                  <div className="flex shrink-0 items-center gap-1">
-                    <button
-                      onClick={() => decrementCart(item._id)}
-                      className="flex h-7 w-7 items-center justify-center rounded border text-sm hover:bg-gray-100"
-                    >
-                      -
-                    </button>
+                  {/* Quantity Controls + Remove */}
+                  <div className="flex shrink-0 items-center justify-between gap-3 border-t pt-3 sm:justify-start sm:border-t-0 sm:pt-0">
+                    <div className="flex items-center gap-1">
+                      <button
+                        onClick={() => decrementCart(item._id)}
+                        className="flex h-7 w-7 items-center justify-center rounded border text-sm hover:bg-gray-100"
+                      >
+                        -
+                      </button>
 
-                    <span className="min-w-6 text-center text-sm">
-                      {item.qty}
-                    </span>
+                      <span className="min-w-6 text-center text-sm">
+                        {item.qty}
+                      </span>
 
-                    <button
-                      onClick={() => incrementCart(item._id)}
-                      className="flex h-7 w-7 items-center justify-center rounded border text-sm hover:bg-gray-100"
-                    >
-                      +
-                    </button>
-                  </div>
+                      <button
+                        onClick={() => incrementCart(item._id)}
+                        className="flex h-7 w-7 items-center justify-center rounded border text-sm hover:bg-gray-100"
+                      >
+                        +
+                      </button>
+                    </div>
 
-                  {/* Price and Remove */}
-                  <div className="flex shrink-0 flex-col items-end gap-1">
-                    {/* <p className="text-sm font-semibold">
-                      Rs. {item.product.p_price * item.qty}
-                    </p> */}
+                    <div className="flex flex-col items-end gap-1">
+                      {/* <p className="text-sm font-semibold">
+                        Rs. {item.product.p_price * item.qty}
+                      </p> */}
 
-                    <button
-                      onClick={() => removeCart(item._id)}
-                      className="text-xs text-red-500 hover:text-red-700"
-                    >
-                      Remove
-                    </button>
+                      <button
+                        onClick={() => removeCart(item._id)}
+                        className="text-xs text-red-500 hover:text-red-700"
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
                 </div>
               );
@@ -166,7 +171,7 @@ const[transcation_id,setTranscation_id]=useState()
           </div>
         </div>
       ) : (
-        <div className="rounded-lg bg-white py-12 text-center shadow-sm">
+        <div className="rounded-lg bg-white py-10 text-center shadow-sm sm:py-12">
           <p className="text-sm text-gray-500">No Product available</p>
         </div>
       )}

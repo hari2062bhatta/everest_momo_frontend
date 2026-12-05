@@ -37,9 +37,9 @@ const Register = () => {
   };
 
   return (
-    <div className="flex  justify-center mt-10">
-      <form onSubmit={createUser} className="w-80 p-5 shadow rounded-lg">
-        <h2 className="text-2xl font-bold text-center mb-5">Register</h2>
+    <div className="flex justify-center mt-6 sm:mt-10 px-4">
+      <form onSubmit={createUser} className="w-full max-w-sm sm:w-80 p-4 sm:p-5 shadow rounded-lg">
+        <h2 className="text-xl sm:text-2xl font-bold text-center mb-5">Register</h2>
 
         <label>Full Name</label>
         <input

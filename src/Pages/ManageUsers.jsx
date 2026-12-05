@@ -63,31 +63,33 @@ const updateUsers=async(e)=>{
 
   return (
    <div>
-    <h1 className="text-4xl my-4 ml-5 font-bold ">Our Customer</h1>
-     <div className="flex justify-center mt-10 relative">
+    <h1 className="text-3xl sm:text-4xl my-4 ml-4 sm:ml-5 font-bold ">Our Customer</h1>
+     <div className="flex justify-center mt-6 sm:mt-10 px-4 relative">
       
       
       {users?.length > 0 ? (
 
-        <table className="border-collapse border border-gray-400 w-full max-w-5xl text-left">
+        <div className="w-full max-w-5xl overflow-x-auto">
+        <table className="border-collapse border border-gray-400 w-full min-w-[600px] text-left">
           <thead>
             <tr>
-              <th className="border border-gray-400 p-3">S.N</th>
-              <th className="border border-gray-400 p-3">User Name</th>
-              <th className="border border-gray-400 p-3">User Email</th>
-              <th className="border border-gray-400 p-3">User Phone</th>
-              <th className="border border-gray-400 p-3">Action</th>
+              <th className="border border-gray-400 p-2 sm:p-3">S.N</th>
+              <th className="border border-gray-400 p-2 sm:p-3">User Name</th>
+              <th className="border border-gray-400 p-2 sm:p-3">User Email</th>
+              <th className="border border-gray-400 p-2 sm:p-3">User Phone</th>
+              <th className="border border-gray-400 p-2 sm:p-3">Action</th>
             </tr>
           </thead>
 
           <tbody>
             {users.map((user, index) => (
               <tr key={user._id}>
-                <td className="border border-gray-400 p-3">{index + 1}</td>
-                <td className="border border-gray-400 p-3">{user.fullName}</td>
-                <td className="border border-gray-400 p-3">{user.email}</td>
-                <td className="border border-gray-400 p-3">{user.contact}</td>
-                <td className="border border-gray-400 flex justify-center p-3 space-x-1">
+                <td className="border border-gray-400 p-2 sm:p-3">{index + 1}</td>
+                <td className="border border-gray-400 p-2 sm:p-3">{user.fullName}</td>
+                <td className="border border-gray-400 p-2 sm:p-3 break-all">{user.email}</td>
+                <td className="border border-gray-400 p-2 sm:p-3 whitespace-nowrap">{user.contact}</td>
+                <td className="border border-gray-400 p-2 sm:p-3">
+                  <div className="flex justify-center gap-1">
                   <button
                     onClick={() => deleteUser(user._id)}
                     className="bg-red-400 cursor-pointer text-sm p-2 rounded-xl w-15"
@@ -103,18 +105,21 @@ const updateUsers=async(e)=>{
                   >
                     edit
                   </button>
+                  </div>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
+        </div>
       ) : (
         <div>No Registered Users Yet</div>
       )}
 
 
             {
-                isUpdate &&<div className="border absolute top-10 w-80 bg-gray-300 flex flex-col gap-3 ">
+                isUpdate &&<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 md:absolute md:inset-auto md:top-10 md:z-auto md:bg-transparent md:p-0">
+                <div className="border w-full max-w-sm md:w-80 max-h-full overflow-y-auto bg-gray-300 flex flex-col gap-3 ">
                   <div className="flex items-center justify-between">
                      <h3 className="ml-4 font-bold font-2xl">Update User information</h3>
                     <h3
@@ -128,7 +133,7 @@ const updateUsers=async(e)=>{
                         setIsUpdate(false)
                     }
                     }
-                    className="h-70 justify-center p-1 ">
+                    className="md:h-70 justify-center p-1 ">
                         <label>UserName</label>
                         <input 
                         onChange={(e)=>changeUser(e)}
@@ -155,6 +160,7 @@ const updateUsers=async(e)=>{
 
                         <input className="bg-green-400 w-50 ml-12 rounded-xl border p-2 text-sm m-4" type="submit" valule ="update"></input>
                     </form>
+                </div>
                 </div>
             }
 

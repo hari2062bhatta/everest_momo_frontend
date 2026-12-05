@@ -50,7 +50,7 @@ const Success = () => {
   // Render Error UI if applicable
   if (errorStatus === "invalid_character") {
     return (
-      <div className="text-center mt-10 text-red-500">
+      <div className="text-center mt-10 px-4 text-red-500">
         <h1>Invalid Character Error</h1>
       </div>
     );
@@ -58,7 +58,7 @@ const Success = () => {
 
   if (errorStatus === "unsuccessful") {
     return (
-      <div className="text-center mt-10 text-red-500">
+      <div className="text-center mt-10 px-4 text-red-500">
         <h1>Payment Unsuccessful</h1>
       </div>
     );
@@ -67,59 +67,59 @@ const Success = () => {
   // Prevent accessing properties of null while waiting for data
   if (!response) {
     return (
-      <div className="text-center mt-10">Processing payment details...</div>
+      <div className="text-center mt-10 px-4">Processing payment details...</div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-5">
-      <div className="bg-white w-full max-w-md rounded-xl shadow-md p-6 text-center">
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4 sm:p-5">
+      <div className="bg-white w-full max-w-md rounded-xl shadow-md p-4 sm:p-6 text-center">
         {/* Success Icon */}
-        <div className="w-16 h-16 mx-auto rounded-full bg-green-100 flex items-center justify-center">
-          <span className="text-3xl text-green-600">✓</span>
+        <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full bg-green-100 flex items-center justify-center">
+          <span className="text-2xl sm:text-3xl text-green-600">✓</span>
         </div>
 
         {/* Message */}
-        <h1 className="text-2xl font-bold text-green-600 mt-4">
+        <h1 className="text-xl sm:text-2xl font-bold text-green-600 mt-4">
           Payment Successful
         </h1>
 
-        <p className="text-gray-500 mt-2">
+        <p className="text-gray-500 mt-2 text-sm sm:text-base">
           Thank you for ordering from Everest Momo.
         </p>
 
         {/* Amount */}
         <div className="bg-gray-50 rounded-lg p-4 mt-6">
           <p className="text-sm text-gray-500">Total Amount</p>
-          <h2 className="text-3xl font-bold text-[#0C6967] mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#0C6967] mt-1">
             Rs. {response.total_amount}
           </h2>
         </div>
 
         {/* Payment Details */}
-        <div className="text-left mt-5 space-y-3">
-          <div className="flex justify-between border-b pb-2">
+        <div className="text-left mt-5 space-y-3 text-sm sm:text-base">
+          <div className="flex justify-between gap-3 border-b pb-2">
             <span className="text-gray-500">Transaction ID</span>
-            <span className="font-medium text-sm truncate max-w-[200px]">
+            <span className="font-medium text-sm truncate max-w-[140px] sm:max-w-[200px]">
               {response.transaction_uuid}
             </span>
           </div>
 
-          <div className="flex justify-between border-b pb-2">
+          <div className="flex justify-between gap-3 border-b pb-2">
             <span className="text-gray-500">Payment Status</span>
             <span className="text-green-600 font-medium capitalize">
               {response.status || "COMPLETE"}
             </span>
           </div>
 
-          <div className="flex justify-between">
+          <div className="flex justify-between gap-3">
             <span className="text-gray-500">Payment Method</span>
             <span className="font-medium">eSewa</span>
           </div>
         </div>
 
         {/* Buttons */}
-        <div className="flex gap-3 mt-7">
+        <div className="flex flex-col sm:flex-row gap-3 mt-7">
           <button
             onClick={() => navigate("/")}
             className="w-full bg-[#0C6967] text-white py-2 rounded-lg hover:bg-[#095653]"

@@ -36,19 +36,19 @@ function AdminleftSection() {
   ];
 
   return (
-    <div className="w-full md:w-64 min-h-screen bg-white border-r border-gray-200 p-5">
-      <h2 className="text-xl font-bold text-[#0C6967] mb-8">
+    <div className="w-full md:w-64 md:min-h-screen bg-white border-b md:border-b-0 md:border-r border-gray-200 p-3 md:p-5">
+      <h2 className="text-lg md:text-xl font-bold text-[#0C6967] mb-3 md:mb-8">
         Admin Panel
       </h2>
 
-      <div className="space-y-2">
+      <div className="flex md:flex-col gap-2 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
         {menuItems.map((item) => (
           <NavLink
             key={item.name}
             to={item.path}
             end={item.path === "."}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-lg transition ${
+              `flex shrink-0 items-center gap-2 md:gap-3 whitespace-nowrap px-3 py-2 md:px-4 md:py-3 rounded-lg transition ${
                 isActive
                   ? "bg-[#0C6967] text-white"
                   : "text-gray-600 hover:bg-gray-100"
@@ -70,5 +70,3 @@ function AdminleftSection() {
 }
 
 export default AdminleftSection;
-
-

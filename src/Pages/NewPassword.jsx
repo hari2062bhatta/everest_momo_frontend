@@ -34,11 +34,11 @@ const NewPassword =() => {
 
   };
   return (
-    <div className="flex flex-col items-center gap-3 mt-2">
-      <h1 className="text-green-300 text-md">Forgot Password </h1>
+    <div className="flex flex-col items-center gap-3 mt-6 sm:mt-10 px-4">
+      <h1 className="text-green-300 text-base sm:text-lg">Forgot Password </h1>
       <form
         onSubmit={setNewPassword}
-        className="border p-3  flex flex-col gap-2 rounded-md "
+        className="w-full max-w-sm border p-4 sm:p-5 flex flex-col gap-2 rounded-md"
       >
         <label>Enter New Password</label>
         <input

@@ -5,6 +5,8 @@ import { cartContext } from "../context/CartProvider";
 import { FaStar, FaShoppingCart, FaArrowLeft } from "react-icons/fa";
 import { MdCategory } from "react-icons/md";
 
+const BASE_URL = "http://localhost:5000";
+
 const ProductDetails = () => {
   const [data, setData] = useState(null);
   const { id } = useParams();
@@ -22,8 +24,8 @@ const ProductDetails = () => {
 
   if (!data) {
     return (
-      <div className="min-h-[60vh] flex flex-col justify-center items-center">
-        <h2 className="text-2xl font-semibold text-gray-700">
+      <div className="min-h-[60vh] flex flex-col justify-center items-center px-4 text-center">
+        <h2 className="text-xl sm:text-2xl font-semibold text-gray-700">
           Product not found
         </h2>
         <button
@@ -37,11 +39,11 @@ const ProductDetails = () => {
   }
 
   return (
-    <div className="bg-gray-50 min-h-screen py-10 px-4 md:px-10 lg:px-20">
+    <div className="bg-gray-50 min-h-screen py-6 sm:py-10 px-4 md:px-10 lg:px-20">
       <div className="max-w-6xl mx-auto">
 
         {/* Breadcrumb */}
-        <div className="flex items-center gap-3 text-sm text-gray-500 mb-8">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 text-sm text-gray-500 mb-6 sm:mb-8">
           <button
             onClick={() => navigate("/")}
             className="hover:text-orange-600"
@@ -56,25 +58,25 @@ const ProductDetails = () => {
             Menu
           </button>
           <span>/</span>
-          <span className="text-gray-800 font-medium">
+          <span className="text-gray-800 font-medium break-words min-w-0">
             {data.p_name}
           </span>
         </div>
 
         {/* Product Details */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 bg-white rounded-2xl p-5 md:p-8 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-14 bg-white rounded-2xl p-4 md:p-8 shadow-sm">
 
           {/* Product Image */}
           <div className="flex items-center justify-center">
             <img
-              src={`http://localhost:5000/uploads/${data.p_img}`}
+              src={`${BASE_URL}/uploads/${data.p_img}`}
               alt={data.p_name}
-              className="w-full h-[320px] md:h-[450px] object-cover rounded-xl"
+              className="w-full h-[240px] sm:h-[320px] md:h-[450px] object-cover rounded-xl"
             />
           </div>
 
           {/* Product Information */}
-          <div className="flex flex-col justify-center py-3">
+          <div className="flex flex-col justify-center py-3 min-w-0">
 
             {/* Category */}
             <div className="mb-4">
@@ -85,7 +87,7 @@ const ProductDetails = () => {
             </div>
 
             {/* Name */}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-800 capitalize">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 capitalize break-words">
               {data.p_name}
             </h1>
 
@@ -101,12 +103,12 @@ const ProductDetails = () => {
             </div>
 
             {/* Price */}
-            <h2 className="text-3xl font-bold text-orange-600 mt-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-orange-600 mt-4 sm:mt-6">
               Rs. {data.p_price}
             </h2>
 
             {/* Description */}
-            <p className="text-gray-600 leading-7 mt-5">
+            <p className="text-gray-600 text-sm sm:text-base leading-7 mt-4 sm:mt-5">
               {data.p_description || "Freshly prepared with quality ingredients and served with delicious achar. Enjoy our authentic taste in every bite."}
             </p>
 
@@ -119,7 +121,7 @@ const ProductDetails = () => {
                 removeCart(isAlready._id)
               
               }}
-              className="mt-8 w-full sm:w-fit flex justify-center items-center gap-3 bg-green-600 hover:bg-orange-700 text-white font-semibold px-8 py-4 rounded-xl transition duration-200"
+              className="mt-6 sm:mt-8 w-full sm:w-fit flex justify-center items-center gap-3 bg-green-600 hover:bg-orange-700 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-xl transition duration-200"
             >
               <FaShoppingCart />
               remove from cart
@@ -129,7 +131,7 @@ const ProductDetails = () => {
               onClick={() => {
                 addCart(data)
               }}
-              className="mt-8 w-full sm:w-fit flex justify-center items-center gap-3 bg-green-600 hover:bg-orange-700 text-white font-semibold px-8 py-4 rounded-xl transition duration-200"
+              className="mt-6 sm:mt-8 w-full sm:w-fit flex justify-center items-center gap-3 bg-green-600 hover:bg-orange-700 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-xl transition duration-200"
             >
               <FaShoppingCart />
               Add to Cart
@@ -140,28 +142,28 @@ const ProductDetails = () => {
             </div>
 
             {/* Product Information */}
-            <div className="grid grid-cols-3 gap-3 border-t border-gray-200 mt-8 pt-6">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 border-t border-gray-200 mt-6 sm:mt-8 pt-6">
 
-              <div>
+              <div className="min-w-0">
                 <MdCategory className="text-2xl text-teal-700 mb-2" />
-                <p className="text-sm text-gray-500">Category</p>
-                <p className="font-semibold text-gray-800 capitalize mt-1">
+                <p className="text-xs sm:text-sm text-gray-500">Category</p>
+                <p className="font-semibold text-sm sm:text-base text-gray-800 capitalize mt-1 break-words">
                   {data.p_category}
                 </p>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <FaShoppingCart className="text-xl text-teal-700 mb-2" />
-                <p className="text-sm text-gray-500">Price</p>
-                <p className="font-semibold text-gray-800 mt-1">
+                <p className="text-xs sm:text-sm text-gray-500">Price</p>
+                <p className="font-semibold text-sm sm:text-base text-gray-800 mt-1">
                   Rs. {data.p_price}
                 </p>
               </div>
 
-              <div>
+              <div className="min-w-0">
                 <FaStar className="text-xl text-teal-700 mb-2" />
-                <p className="text-sm text-gray-500">Rating</p>
-                <p className="font-semibold text-gray-800 mt-1">
+                <p className="text-xs sm:text-sm text-gray-500">Rating</p>
+                <p className="font-semibold text-sm sm:text-base text-gray-800 mt-1">
                   {data.p_rating}
                 </p>
               </div>
@@ -173,7 +175,7 @@ const ProductDetails = () => {
         {/* Back Button */}
         <button
           onClick={() => navigate("/menu")}
-          className="mt-8 flex items-center gap-2 border border-teal-700 text-teal-700 hover:bg-teal-700 hover:text-white px-5 py-3 rounded-lg transition"
+          className="mt-6 sm:mt-8 flex items-center gap-2 border border-teal-700 text-teal-700 hover:bg-teal-700 hover:text-white px-5 py-3 rounded-lg transition"
         >
           <FaArrowLeft />
           Back to Menu

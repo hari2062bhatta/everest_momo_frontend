@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import Api from "../config/Api";
 import toast from "react-hot-toast";
@@ -32,13 +31,13 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-4">
+    <div className="min-h-[70vh] flex items-center justify-center px-4 py-6">
       <form
         onSubmit={forgotPassword}
-        className="w-full max-w-sm border rounded-lg p-6 shadow-sm flex flex-col gap-4"
+        className="w-full max-w-sm border rounded-lg p-4 sm:p-6 shadow-sm flex flex-col gap-4"
       >
         <div className="text-center">
-          <h1 className="text-xl font-semibold text-gray-800">
+          <h1 className="text-lg sm:text-xl font-semibold text-gray-800">
             Forgot Password?
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -67,7 +66,7 @@ const ForgotPassword = () => {
         </button>
 
         {message && (
-          <p className="text-sm text-center text-gray-600">{message}</p>
+          <p className="text-sm text-center text-gray-600 break-words">{message}</p>
         )}
 
         <a

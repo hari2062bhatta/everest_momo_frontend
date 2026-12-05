@@ -5,17 +5,17 @@ const ContactMiddle = () => {
     <div className="flex flex-col lg:flex-row items-stretch justify-center gap-10 lg:gap-16 mx-5 md:mx-10 lg:mr-20 mt-10 mb-16">
 
       {/* Map Section */}
-      <div className="w-full lg:w-1/2 h-[400px] lg:h-[700px] overflow-hidden rounded-2xl">
+      <div className="w-full lg:w-1/2 h-[300px] sm:h-[400px] lg:h-[700px] overflow-hidden rounded-2xl">
         <Map />
       </div>
 
       {/* Contact Form */}
       <div className="w-full lg:w-1/2 lg:h-[700px] flex flex-col">
-        <h1 className="text-3xl font-bold text-gray-800 mb-3">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">
           Contact <span className="text-[#D95103]">Us</span>
         </h1>
 
-        <p className="text-[#6B788E] text-[18px] mb-6">
+        <p className="text-[#6B788E] text-base sm:text-[18px] mb-6">
           If you have any queries, send us a message. Our friendly team
           would love to hear from you.
         </p>

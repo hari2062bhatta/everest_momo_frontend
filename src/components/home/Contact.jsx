@@ -1,3 +1,4 @@
+
 import {
   FaFacebook,
   FaInstagramSquare,
@@ -9,7 +10,7 @@ import { IoTimeOutline } from "react-icons/io5";
 
 const Contact = () => {
   return (
-    <div className="mt-42 px-4">
+    <div className="mt-16 md:mt-42 px-3 md:px-4">
       <div className="text-center bg-gray-100 py-6 rounded-xl">
         <h1 className="text-[#D95103] font-bold text-2xl">
           Get In Touch
@@ -19,8 +20,11 @@ const Contact = () => {
         </p>
       </div>
 
-      <div className="bg-gray-100 mt-5 p-5 rounded-xl flex flex-col lg:flex-row gap-5 max-w-6xl mx-auto">
-        <div className="w-full lg:w-[35%] h-[450px] bg-[#0C6967] rounded-xl p-6 text-white flex flex-col justify-between">
+      <div className="bg-gray-100 mt-5 p-3 md:p-5 rounded-xl flex flex-col lg:flex-row gap-5 max-w-6xl mx-auto">
+
+        {/* Contact Information */}
+        <div className="w-full lg:w-[35%] min-h-[450px] h-auto lg:h-[450px] bg-[#0C6967] rounded-xl p-5 md:p-6 text-white flex flex-col justify-between gap-7 lg:gap-0">
+
           <div>
             <div className="flex gap-2 items-center">
               <CiLocationOn size={22} />
@@ -39,7 +43,7 @@ const Contact = () => {
               <h4 className="font-semibold">Our Contacts</h4>
             </div>
 
-            <div className="flex gap-10 ml-7 mt-2 text-sm text-white/80">
+            <div className="flex flex-wrap gap-8 md:gap-10 ml-7 mt-2 text-sm text-white/80">
               <div>
                 <p className="text-white font-medium">Mobile</p>
                 <p>9819264210</p>
@@ -59,7 +63,7 @@ const Contact = () => {
               <h4 className="font-semibold">Our Service Time</h4>
             </div>
 
-            <div className="grid grid-cols-2 gap-y-1 ml-7 mt-2 text-sm text-white/80">
+            <div className="grid grid-cols-2 gap-y-1 ml-7 mt-2 text-xs sm:text-sm text-white/80">
               <p>Sunday - Friday</p>
               <p>Saturday</p>
               <p>10:00 AM - 8:00 PM</p>
@@ -80,7 +84,9 @@ const Contact = () => {
           </div>
         </div>
 
-        <div className="w-full lg:w-[65%] h-[450px] bg-white rounded-xl p-7">
+        {/* Contact Form */}
+        <div className="w-full lg:w-[65%] min-h-[450px] h-auto lg:h-[450px] bg-white rounded-xl p-4 md:p-7">
+
           <h2 className="text-xl font-bold text-gray-800">
             Send Us a Message
           </h2>
@@ -90,8 +96,9 @@ const Contact = () => {
           </p>
 
           <form className="space-y-4">
-            <div className="flex gap-4">
-              <div className="w-1/2">
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <div className="w-full sm:w-1/2">
                 <label className="block text-sm mb-1 text-gray-700">
                   Your Name
                 </label>
@@ -102,7 +109,7 @@ const Contact = () => {
                 />
               </div>
 
-              <div className="w-1/2">
+              <div className="w-full sm:w-1/2">
                 <label className="block text-sm mb-1 text-gray-700">
                   Email
                 </label>
@@ -142,6 +149,7 @@ const Contact = () => {
             >
               Send Message
             </button>
+
           </form>
         </div>
       </div>

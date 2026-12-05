@@ -70,15 +70,15 @@ const AddProduct = () => {
   };
 
   return (
-    <div className="p-5">
-      <h1 className="text-3xl font-bold text-gray-800 mb-6">
+    <div className="p-3 sm:p-5">
+      <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 sm:mb-6">
         Add Product
       </h1>
 
       <div className="flex justify-center">
         <form
           onSubmit={addProduct}
-          className="w-[420px] border rounded-lg bg-white shadow-md p-6"
+          className="w-full max-w-[420px] border rounded-lg bg-white shadow-md p-4 sm:p-6"
         >
           <div className="flex flex-col gap-2">
 
@@ -154,7 +154,7 @@ const AddProduct = () => {
             <input
               name="image"
               onChange={(e) => setImage(e.target.files[0])}
-              className="border rounded-md p-2 text-sm"
+              className="border rounded-md p-2 text-sm w-full"
               type="file"
             />
 
