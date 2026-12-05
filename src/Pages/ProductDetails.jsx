@@ -69,7 +69,7 @@ const ProductDetails = () => {
           {/* Product Image */}
           <div className="flex items-center justify-center">
             <img
-              src={`${BASE_URL}/uploads/${data.p_img}`}
+              src={data.p_img}
               alt={data.p_name}
               className="w-full h-[240px] sm:h-[320px] md:h-[450px] object-cover rounded-xl"
             />
