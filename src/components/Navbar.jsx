@@ -8,14 +8,14 @@ import toast from "react-hot-toast";
 import momo from "../assets/momo.png";
 
 const Navbar = () => {
-  useEffect(async()=>{
-          await getCart()
+  const { cart,getCart  } = useContext(cartContext);
+  useEffect(()=>{
+          getCart()
           
           },[])
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const { user, logout } = useContext(authContext);
-  const { cart,getCart  } = useContext(cartContext);
  
   const totalItem = cart.reduce((total, item) => {
     return total + item.qty;
@@ -52,8 +52,8 @@ const Navbar = () => {
   };
 
   return (
-    <div className="relative w-full border-b bg-white shadow-sm">
-      <div className="w-full h-[70px] flex justify-between lg:justify-around items-center px-4 sm:px-6">
+    <div className=" relative sticky top-0 z-50 w-full border-b bg-white shadow-sm ">
+      <div className="w-full h-[70px]   flex justify-between lg:justify-around items-center px-4 sm:px-6">
 
         {/* Logo */}
         <div className="flex items-center gap-2 cursor-pointer">
@@ -183,7 +183,7 @@ const Navbar = () => {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="lg:hidden absolute left-0 top-[70px] z-50 w-full border-b bg-white shadow-md px-4 py-4 flex flex-col gap-4">
-          <div className="flex flex-col gap-4 text-[#6B788E] font-medium">
+          <div className="flex top-0 flex-col gap-4 text-[#6B788E] font-medium">
             <NavLink to="/" onClick={closeMenu} className="hover:text-[#D95103] transition">
               Home
             </NavLink>

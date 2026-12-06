@@ -29,7 +29,7 @@ const App = () => {
   return (
     <div>
       <Toaster />
-      <Navbar />
+      <Navbar/>
       <Routes>
         <Route path="/" element={<Home />}></Route>
         <Route path="/about" element={<About />}></Route>

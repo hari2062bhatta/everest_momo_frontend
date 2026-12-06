@@ -1,6 +1,8 @@
-const BASE_URL = "http://localhost:5000";
+import { useNavigate } from "react-router-dom";
 
 const Item = ({ error, loading, items }) => {
+  const navigate = useNavigate();
+
   return (
     <div className="px-4">
       {loading ? (
@@ -36,6 +38,13 @@ const Item = ({ error, loading, items }) => {
                 <p className="mt-2 font-bold text-[#D95103]">
                   Rs. {item.p_price}
                 </p>
+
+                <button
+                  onClick={() => navigate(`productdetails/${item._id}`)}
+                  className="mt-3 w-full rounded-full bg-[#D95103] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#b94302]"
+                >
+                  View Product
+                </button>
               </div>
             </div>
           ))}

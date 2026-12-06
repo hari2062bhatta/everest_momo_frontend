@@ -34,9 +34,9 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="flex relative h-fit bottom-0 md:bottom-10 mr-0 justify-center mt-6 md:mt-0">
+      <div className="flex relative mr-13 h-fit bottom-0 md:bottom-10  md:mr-0  justify-center mt-6 md:mt-0">
 
-        <div className="w-full h-[300px] md:h-[510px]">
+        <div className="w-full  h-[300px] md:h-[510px]">
           <img
             className="w-full h-full object-contain"
             src={hero1}
@@ -44,7 +44,7 @@ const HeroSection = () => {
           />
         </div>
 
-        <div className="w-36 h-32 md:w-80 md:h-65 absolute right-2 md:right-30 top-20 md:top-30 rounded-2xl overflow-hidden">
+        <div className="w-36 h-32  md:w-80 md:h-65 absolute right-8 md:right-30 top-20 md:top-30 rounded-2xl overflow-hidden">
           <img
             className="w-full h-full object-cover"
             src={momo1}

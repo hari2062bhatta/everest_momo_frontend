@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     try {
-      await Api.get("/api/user/logout");
+      await Api.post("/api/user/logout");
       setUser(null);
     } catch (error) {
       console.log(error);
