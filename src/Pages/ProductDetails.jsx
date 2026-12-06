@@ -4,6 +4,7 @@ import { useEffect, useState, useContext } from "react";
 import { cartContext } from "../context/CartProvider";
 import { FaStar, FaShoppingCart, FaArrowLeft } from "react-icons/fa";
 import { MdCategory } from "react-icons/md";
+import { authContext } from "../context/AuthProvider";
 
 const BASE_URL = "http://localhost:5000";
 
@@ -13,7 +14,7 @@ const ProductDetails = () => {
   const navigate = useNavigate();
   const { product } = UseProduct();
   const { addCart,cart,removeCart } = useContext(cartContext);
-
+  const {user}=useContext(authContext)
 
   useEffect(() => {
     const check = product.find((item) => item._id === id);
@@ -129,7 +130,12 @@ const ProductDetails = () => {
                 </div>:<div>
                 <button
               onClick={() => {
-                addCart(data)
+                if(user){
+                  addCart(data)
+                }
+                else{
+                  return navigate("/login")
+                }
               }}
               className="mt-6 sm:mt-8 w-full sm:w-fit flex justify-center items-center gap-3 bg-green-600 hover:bg-orange-700 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-xl transition duration-200"
             >

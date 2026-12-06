@@ -6,22 +6,21 @@ export const cartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
-  const{user}=useContext(authContext)
   const getCart = async () => {
     const response = await Api.get("/api/cart/view");
     setCart(response.data.data);
   };
 
   const addCart=async(id)=>{
-   if(!user){
-   return  navigate("/login")
-   }
+   if(id){
+  
     const response=await Api.post("/api/cart/add",{
         product_id:id
     })
     getCart();
+  }   
 
-  }
+   }
   const incrementCart=async(id)=>{
         const response=await Api.put(`/api/cart/increment/${id}`)
         getCart()
