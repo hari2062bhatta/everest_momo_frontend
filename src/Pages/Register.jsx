@@ -2,8 +2,10 @@
 import toast from "react-hot-toast";
 import { useState } from "react";
 import Api from "../config/Api.jsx";
+import { useNavigate } from "react-router";
 
 const Register = () => {
+  const navigate=useNavigate()
   const [user, setUser] = useState({
     fullName: "",
     email: "",
@@ -38,6 +40,7 @@ const Register = () => {
           password: "",
           contact: "",
         });
+        navigate("/login")
       }
     } catch (err) {
       toast.error("Registration failed");
