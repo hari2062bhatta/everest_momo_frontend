@@ -1,20 +1,24 @@
 import { createContext, useEffect, useState } from "react";
 import Api from "../config/Api";
+import { useContext } from "react";
+import { authContext } from "./AuthProvider";
 export const cartContext = createContext();
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
+  const{user}=useContext(authContext)
   const getCart = async () => {
     const response = await Api.get("/api/cart/view");
     setCart(response.data.data);
   };
 
   const addCart=async(id)=>{
-    console.log("id is ",id )
+   if(!user){
+   return  navigate("/login")
+   }
     const response=await Api.post("/api/cart/add",{
         product_id:id
     })
-    console.log(response)
     getCart();
 
   }
