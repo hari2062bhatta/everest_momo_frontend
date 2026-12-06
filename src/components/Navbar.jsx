@@ -9,13 +9,14 @@ import momo from "../assets/momo.png";
 
 const Navbar = () => {
   const { cart,getCart  } = useContext(cartContext);
+  const { user, logout } = useContext(authContext);
+
   useEffect(()=>{
-          getCart()
-          
-          },[])
+         if(user) getCart()
+         
+          },[user])
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { user, logout } = useContext(authContext);
  
   const totalItem = cart.reduce((total, item) => {
     return total + item.qty;
